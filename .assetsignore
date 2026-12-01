@@ -8,5 +8,6 @@
 wrangler.jsonc
 scripts
 README.md
+LICENSE
 .DS_Store
 .wrangler

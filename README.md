@@ -1,6 +1,28 @@
 # benjaminys.com
 
-A single static page (`index.html`), served from the repo root via Cloudflare.
+My personal site, live at **[benjaminys.com](https://benjaminys.com)**: one
+hand-written static page, with no framework and no build step.
+
+- `index.html` is the page. It types itself out on load (`typewriter.js`),
+  always opens light and switches to dark for the visit, and sets its text in
+  self-hosted EB Garamond (`fonts/`).
+- `ch/`, `gr/`, `lt/` and `hb/` are the Chinese, Greek, Latin and Hebrew
+  copies. A GitHub Action regenerates them whenever `index.html` changes and
+  checks each one before committing it (see below).
+- `fireworks.js` plays a short canvas fireworks show once a year, on July 4th
+  US Eastern time.
+- `wrangler.jsonc`, `_headers` and `_redirects` configure hosting: a Cloudflare
+  Worker serves the repo root as static assets and redeploys on every push to
+  `main`.
+
+## Run it locally
+
+```bash
+python3 -m http.server 8000     # then open http://localhost:8000
+```
+
+For the same routing as production (the 404 page, redirects, trailing
+slashes), use `npx wrangler dev` instead.
 
 ## Languages
 
@@ -33,7 +55,7 @@ automatically:
 3. The Action commits the updated translations with the message
    `chore: auto-translate pages [skip actions]` (it only touches the
    translated folders, so it never re-triggers itself). Never use
-   `[skip ci]` for that commit: Cloudflare Pages honours `[skip ci]` and
+   `[skip ci]` for that commit: Cloudflare's build honours `[skip ci]` and
    would leave the fresh translations undeployed until the next unrelated
    push; GitHub Actions honours `[skip actions]` and Cloudflare ignores it.
    If `main` moved while the translations were running, the bot rebases and
@@ -81,3 +103,9 @@ Override the model with `TRANSLATE_MODEL` (default `claude-opus-4-8`).
    [.github/workflows/translate.yml](.github/workflows/translate.yml),
    otherwise the generated page is never committed.
 4. Push — the new folder is generated on the next run.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The words on the page
+are my own and are not covered by it. The fonts in `fonts/` (EB Garamond and
+Frank Ruhl Libre) are distributed under the SIL Open Font License.
