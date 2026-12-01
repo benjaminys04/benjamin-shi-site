@@ -1,0 +1,6 @@
+# Cloudflare Workers static-assets redirects (source, destination, status).
+# 302 rather than 301 so the destination can change later without browsers
+# holding on to the old one. Each path is listed with and without the
+# trailing slash because a rule only matches the exact path.
+/book-a-time https://calendar.app.google/nwQNHZ4AALqjV2PW9 302
+/book-a-time/ https://calendar.app.google/nwQNHZ4AALqjV2PW9 302
