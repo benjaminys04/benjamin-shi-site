@@ -2,5 +2,7 @@
 # 302 rather than 301 so the destination can change later without browsers
 # holding on to the old one. Each path is listed with and without the
 # trailing slash because a rule only matches the exact path.
+/book https://calendar.app.google/zJvGUvuX7Nuzye958 302
+/book/ https://calendar.app.google/zJvGUvuX7Nuzye958 302
 /book-a-time https://calendar.app.google/nwQNHZ4AALqjV2PW9 302
 /book-a-time/ https://calendar.app.google/nwQNHZ4AALqjV2PW9 302
